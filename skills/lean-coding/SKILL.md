@@ -1,6 +1,9 @@
 ---
 name: lean-coding
 description: "Use when writing, editing, or implementing code in any language, choosing a library/API/version, or before committing generated code. A discipline for AI-written code: verify current APIs instead of guessing them, ask the user on real decisions instead of assuming, write only code that runs and is needed (no dummy/dead/placeholder/bogus code), research a new feature in depth first — its impact and the real APIs — and record that research in a file rather than the chat, spend tokens sparingly, and prove it works before calling it done. Distilled from Wikipedia's coverage of AI-assisted software development and vibe coding, plus studies on code hallucinations.\n"
+license: MIT
+metadata:
+  author: Ali Zain
 ---
 
 # Lean coding
