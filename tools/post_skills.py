@@ -169,24 +169,26 @@ def post(webhook: str, content: str, filename: str | None, data: bytes | None) -
 
 
 def main() -> int:
+    repo_url = os.environ["REPO_URL"]
+    branch = os.environ["BRANCH"]
+    before = os.environ.get("BEFORE", "")
+    manual = bool(os.environ.get("SKILLS", "").strip())
+
+    if not manual and (not before or before == ZERO_SHA):
+        print("First push of the branch; nothing to announce.")
+        return 0
     webhook = os.environ.get("DISCORD_WEBHOOK_URL", "")
     if not webhook:
         print("DISCORD_WEBHOOK_URL is not set; add it as a repository secret.", file=sys.stderr)
         return 2
-    repo_url = os.environ["REPO_URL"]
-    branch = os.environ["BRANCH"]
-    before = os.environ.get("BEFORE", "")
 
-    if os.environ.get("SKILLS", "").strip():
+    if manual:
         names = os.environ["SKILLS"].split()
         missing = [n for n in names if not (SKILLS_DIR / n / "SKILL.md").is_file()]
         if missing:
             print(f"No such skill: {', '.join(missing)}", file=sys.stderr)
             return 2
         new_names = set(names)
-    elif not before or before == ZERO_SHA:
-        print("First push of the branch; nothing to announce.")
-        return 0
     else:
         names = changed_skills(before, os.environ["AFTER"])
         existed_before = subprocess.run(
