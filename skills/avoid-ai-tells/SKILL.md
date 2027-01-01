@@ -1,6 +1,9 @@
 ---
 name: avoid-ai-tells
 description: Use when writing or editing prose that people will read and that should sound human, not machine-made — forum and community posts, release notes and changelogs, announcements, website and marketing copy, docs, README files, emails, PR descriptions. Distilled from Wikipedia's "Signs of AI writing" (WP:AIWRITE). Apply it to catch and remove the patterns that make text read as AI-generated, while keeping the writing natural rather than stiff.
+license: MIT
+metadata:
+  author: Ali Zain
 ---
 
 # Writing that does not read as AI
