@@ -1,0 +1,40 @@
+name: Post skills to Discord
+
+# When a push to main adds or changes a folder under skills/, this zips each
+# of those skills and posts it to #agent-skills on the Zainium Dynamics Discord.
+
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**"]
+  workflow_dispatch:
+    inputs:
+      skills:
+        description: Skill names to post, separated by spaces
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: post-skills
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Post new and changed skills
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          SKILLS: ${{ inputs.skills }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: python3 tools/post_skills.py
