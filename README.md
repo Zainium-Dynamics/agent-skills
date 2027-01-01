@@ -11,6 +11,7 @@ reference files, that an agent loads when a task needs them.
 | Skill | What it does | From | License |
 | --- | --- | --- | --- |
 | [avoid-ai-tells](skills/avoid-ai-tells) | Finds the patterns that make writing read as AI-made and helps rewrite them. Based on Wikipedia's "Signs of AI writing". | Ali Zain | MIT (this repo) |
+| [lean-coding](skills/lean-coding) | Habits for AI-written code: check real APIs instead of guessing, no dead or placeholder code, research new features in a file, and prove it runs before calling it done. | Ali Zain | MIT (this repo) |
 | [improve](skills/improve) | Reads a whole codebase like a senior reviewer and writes ranked, self-contained plans for another agent to carry out. Never edits code itself. | [shadcn](https://github.com/shadcn) | MIT |
 | [reverse-engineer](skills/reverse-engineer) | Uses [REA](https://github.com/morluto/rea) 6.5.0 to study apps, binaries, JavaScript bundles and browser behavior you are allowed to study, then rebuild and test a feature. | [morluto](https://github.com/morluto) | MIT |
 | [security-audit](skills/security-audit) | Source-first security review for code, APIs, CLI tools, libraries and daemons, with evidence, safe reproduction and the smallest fix. | Cloudflare | MIT |
